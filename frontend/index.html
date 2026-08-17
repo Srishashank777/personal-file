@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Varshi ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main Birthday Page -->
+
+    <div class="birthday-page">
+
+        <h3>Happy</h3>
+
+        <h1>Birthday</h1>
+
+        <p class="to">to my amazing</p>
+
+        <h2>Varshi ❤️</h2>
+
+        <div class="message">
+            <p>
+                You're not just my sister,<br>
+                you're my <span>best friend</span>,<br>
+                my <b>biggest support</b>,<br>
+                and my <span>forever cheerleader.</span>
+            </p>
+
+            <p>
+                Wishing you<br>
+                <span>love, happiness, success</span><br>
+                and all the beautiful<br>
+                things your heart desires.
+            </p>
+        </div>
+
+
+        <h4>✨ MEMORIES ✨</h4>
+
+
+        <!-- PHOTOS BUTTON -->
+
+        <button class="memory-button photos-button" onclick="showNextPhoto()">
+
+            <div class="button-icon">
+                🖼️
+            </div>
+
+            <div class="button-text">
+                PHOTOS
+            </div>
+
+            <div class="button-line">
+                ❤️
+            </div>
+
+        </button>
+
+
+        <!-- PHOTO POPUP -->
+
+        <div id="photoViewer" class="photo-viewer">
+
+            <button class="close-button" onclick="closePhoto()">
+                ×
+            </button>
+
+            <img
+                id="memoryPhoto"
+                src="images/photo1.png"
+                alt="Varshi Memory"
+            >
+
+            <button
+                class="next-photo-button"
+                onclick="showNextPhoto()"
+            >
+                Next Photo ❤️
+            </button>
+
+        </div>
+
+
+        <p class="bottom-message">
+            Have a fantastic year ahead! ❤️
+        </p>
+
+    </div>
+
+
+    <script src="index.js"></script>
+
+</body>
+</html>

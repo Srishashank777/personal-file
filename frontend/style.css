@@ -1,0 +1,371 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at top left, #32152f, transparent 35%),
+        radial-gradient(circle at bottom right, #24113b, transparent 35%),
+        #080817;
+
+    font-family: Georgia, serif;
+
+    color: white;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+
+/* Main Page */
+
+.birthday-page {
+    width: 100%;
+
+    min-height: 100vh;
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+    position: relative;
+}
+
+
+/* Heading */
+
+.birthday-page h3 {
+    font-size: 42px;
+
+    font-family: cursive;
+
+    font-weight: normal;
+
+    margin-bottom: -10px;
+}
+
+
+.birthday-page h1 {
+    font-size: clamp(65px, 12vw, 130px);
+
+    color: #f5bd4f;
+
+    font-family: cursive;
+
+    line-height: 1;
+
+    text-shadow:
+        0 0 10px rgba(255, 190, 70, 0.3),
+        0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+
+.to {
+    font-size: 22px;
+
+    margin-top: 5px;
+}
+
+
+.birthday-page h2 {
+    font-family: cursive;
+
+    font-size: clamp(60px, 10vw, 100px);
+
+    color: #ff668c;
+
+    margin-top: 5px;
+
+    text-shadow: 0 0 15px rgba(255, 70, 130, 0.3);
+}
+
+
+/* Message */
+
+.message {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 80px;
+
+    margin: 25px auto;
+
+    max-width: 900px;
+
+    font-size: 20px;
+
+    line-height: 1.6;
+}
+
+
+.message span {
+    color: #ff7094;
+
+    font-style: italic;
+}
+
+
+.message b {
+    color: #e9b75b;
+}
+
+
+/* Memories */
+
+.birthday-page h4 {
+    font-size: 30px;
+
+    color: #f2bd55;
+
+    margin: 25px 0;
+}
+
+
+/* Photo Button */
+
+.memory-button {
+    width: 245px;
+
+    height: 210px;
+
+    border-radius: 25px;
+
+    border: 2px solid #ff78a0;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 80, 130, 0.15),
+            rgba(100, 50, 120, 0.12)
+        );
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 0 15px rgba(255, 90, 150, 0.3);
+
+    margin: 10px;
+}
+
+
+.memory-button:hover {
+    transform: translateY(-8px) scale(1.03);
+
+    box-shadow:
+        0 0 30px rgba(255, 90, 150, 0.6);
+}
+
+
+.button-icon {
+    font-size: 55px;
+
+    margin-bottom: 10px;
+}
+
+
+.button-text {
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+
+    letter-spacing: 2px;
+}
+
+
+.button-line {
+    margin-top: 15px;
+
+    color: #f2bd55;
+
+    font-size: 20px;
+}
+
+
+/* Photo Viewer */
+
+.photo-viewer {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.94);
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+
+    padding: 30px;
+}
+
+
+/* Image */
+
+.photo-viewer img {
+    max-width: 85vw;
+
+    max-height: 78vh;
+
+    object-fit: contain;
+
+    border-radius: 15px;
+
+    border: 3px solid rgba(255, 120, 160, 0.8);
+
+    box-shadow:
+        0 0 30px rgba(255, 100, 160, 0.5);
+
+    animation: photoAnimation 0.45s ease;
+}
+
+
+/* Close Button */
+
+.close-button {
+    position: absolute;
+
+    top: 20px;
+
+    right: 30px;
+
+    width: 50px;
+
+    height: 50px;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 45px;
+
+    cursor: pointer;
+
+    line-height: 40px;
+}
+
+
+.close-button:hover {
+    color: #ff668c;
+}
+
+
+/* Next Button */
+
+.next-photo-button {
+    margin-top: 20px;
+
+    padding: 12px 30px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            45deg,
+            #ff5b8a,
+            #a85cff
+        );
+
+    color: white;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px rgba(255, 90, 150, 0.4);
+
+    transition: 0.3s;
+}
+
+
+.next-photo-button:hover {
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 25px rgba(255, 90, 150, 0.7);
+}
+
+
+/* Image Animation */
+
+@keyframes photoAnimation {
+
+    from {
+        opacity: 0;
+
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+
+}
+
+
+/* Bottom Text */
+
+.bottom-message {
+    margin-top: 25px;
+
+    font-size: 25px;
+
+    color: #ff7196;
+
+    font-family: cursive;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .message {
+        flex-direction: column;
+
+        gap: 20px;
+
+        font-size: 17px;
+    }
+
+
+    .memory-button {
+        width: 210px;
+
+        height: 180px;
+    }
+
+
+    .photo-viewer img {
+        max-width: 92vw;
+
+        max-height: 75vh;
+    }
+
+}
